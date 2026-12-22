@@ -37,5 +37,5 @@ Open `index.html` in a browser. No build step or installation is required.
 ## Limitations
 
 - Scores describe responses to hypothetical scenarios. They do not describe actual practice.
-- Scoring keys are shown in the results for transparency in this prototype. A live tool would need to decide whether to show them.
+- Scoring keys are not shown to participants in this prototype. A live tool would need to decide what, if anything, to disclose about scoring.
 - Even with individual scores hidden, responses come from individuals. Consent, fairness, and governance questions must be resolved before a live tool is used.
