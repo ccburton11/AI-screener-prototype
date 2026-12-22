@@ -121,106 +121,106 @@
   // ----- Scenarios. Each option: text, scale, level (1–4). -----
   const SCENARIOS = [
     {
-      id: "T1", role: "teacher", title: "Planning a lesson for mixed reading levels",
-      setting: "Your class of 28 spans three reading levels. You have 45 minutes tomorrow and want a short text-based activity.",
-      prompt: "Which approach best describes what you would do?",
+      id: "T1", role: "teacher", title: "Planning tomorrow's mixed-level lesson",
+      setting: "Your Year 7 class reads from early Year 4 to Year 9. You need a 45-minute text-based lesson for tomorrow and have one free period tonight.",
+      prompt: "How do you spend that free period?",
       options: [
-        { text: "Ask an assistant for a complete lesson and teach it as written.", scale: "applied", level: 1 },
-        { text: "Ask for a draft, then change the pacing and examples for your students before using it.", scale: "applied", level: 3 },
-        { text: "Ask for a draft, check it against your standards and last week's student work, and ask the assistant to point out where the activity might confuse students.", scale: "applied", level: 4 },
-        { text: "Plan it yourself. It takes longer, but you know exactly what it contains.", scale: "applied", level: 2 }
+        { id: "a", text: "Generate a full lesson, read it once, and adjust the timings to fit the period.", scale: "applied", level: 2 },
+        { id: "b", text: "Ask for three texts at different reading levels, then choose one yourself and build the lesson around it from last term's unit.", scale: "applied", level: 3 },
+        { id: "c", text: "Draft the activity yourself, then ask an assistant to role-play a student who misreads the task, and revise the instructions where it goes wrong.", scale: "applied", level: 4 },
+        { id: "d", text: "Give all students the same AI-generated text and let them choose which version to read.", scale: "applied", level: 1 }
       ]
     },
     {
-      id: "T2", role: "teacher", title: "A data-handling question with no clear guidance",
-      setting: "You want help sorting students' reading-check scores into groups. The school's guidance does not say whether a tool may see student names or scores.",
-      prompt: "What would you do first?",
+      id: "T2", role: "teacher", title: "Grouping students from reading-check scores",
+      setting: "You want to group students by last week's reading-check scores. The approved-tools list has not been updated in two years and does not include the tool you would use.",
+      prompt: "What do you do?",
       options: [
-        { text: "Paste the scores in with names so the groups are easier to track.", scale: "fluency", level: 1 },
-        { text: "Keep the work to the tools the school has approved, and do not use the assistant for this task.", scale: "fluency", level: 3 },
-        { text: "Remove identifiers, use only the approved tool, and send the gap to your leader with a specific question.", scale: "fluency", level: 4 },
-        { text: "Wait until someone tells you what is allowed.", scale: "fluency", level: 2 }
+        { id: "a", text: "Use the tool with names removed, since nothing identifiable leaves your laptop.", scale: "fluency", level: 2 },
+        { id: "b", text: "Stick to the approved tool and sort the scores by hand. It takes longer, but it needs no judgment about what is safe.", scale: "fluency", level: 2 },
+        { id: "c", text: "Ask your data lead whether the newer tool can be used for grouping like this, and say which fields you would remove first.", scale: "fluency", level: 4 },
+        { id: "d", text: "Use the tool with names removed, after checking whether a student could still be identified from class, date, and reading level.", scale: "fluency", level: 3 }
       ]
     },
     {
-      id: "T3", role: "teacher", title: "A colleague is skeptical",
-      setting: "At lunch, a colleague says AI tools are a shortcut that weakens student thinking, and asks what you use them for.",
-      prompt: "How would you respond?",
+      id: "T3", role: "teacher", title: "A colleague questions your AI use",
+      setting: "In a planning meeting, a respected colleague says AI-written feedback she saw from a teammate was generic and that students can tell. She asks you directly why you use it.",
+      prompt: "What do you say?",
       options: [
-        { text: "Agree, and keep your own AI use to yourself.", scale: "confidence", level: 1 },
-        { text: "Say you are not sure yet, but you are willing to compare notes.", scale: "confidence", level: 2 },
-        { text: "Describe one case where it helped and one where it did not, so the conversation is specific.", scale: "confidence", level: 3 },
-        { text: "Show a routine you use with a built-in check, and invite your colleague to test it with you.", scale: "confidence", level: 4 }
+        { id: "a", text: "I use it for first drafts and rewrite most of it. I would rather not get into it in a meeting.", scale: "confidence", level: 2 },
+        { id: "b", text: "I have stopped using it for feedback. The last few drafts were too generic to be worth editing.", scale: "confidence", level: 2 },
+        { id: "c", text: "Could we look at two of my drafts side by side with the originals, and see what I changed and why?", scale: "confidence", level: 4 },
+        { id: "d", text: "Some of it is useful and some of it is not, and I am still working out which parts I trust.", scale: "confidence", level: 3 }
       ]
     },
     {
-      id: "T4", role: "teacher", title: "Building a small helper for feedback drafts",
-      setting: "You want a simple tool that sorts draft feedback comments by theme so you can review them faster.",
-      prompt: "What is your plan?",
+      id: "T4", role: "teacher", title: "A helper for sorting feedback comments",
+      setting: "You want a simple tool that groups draft feedback comments by theme. Two colleagues have asked to use it next week.",
+      prompt: "What is your next step?",
       options: [
-        { text: "Ask an assistant to write the tool and start using it with real student drafts.", scale: "fluency", level: 1 },
-        { text: "Build a small version with made-up sample comments and test it before anything else.", scale: "fluency", level: 3 },
-        { text: "Before sharing it, write down what data it touches, what happens if it fails, and who will maintain it.", scale: "fluency", level: 4 },
-        { text: "Ask IT whether this is allowed, and do not build anything until they reply.", scale: "fluency", level: 2 }
+        { id: "a", text: "Build it quickly with an assistant's code, test it on three real drafts from last term, and share it with both colleagues.", scale: "fluency", level: 2 },
+        { id: "b", text: "Build it with made-up comments first, then test it on real drafts with names removed. Share it after one colleague has tried it.", scale: "fluency", level: 3 },
+        { id: "c", text: "Build it, then write down what data it reads, what happens if it misgroups a comment, and who updates it when the curriculum changes, before anyone else uses it.", scale: "fluency", level: 4 },
+        { id: "d", text: "Wait until IT publishes a list of approved build tools for staff before doing anything.", scale: "fluency", level: 2 }
       ]
     },
     {
       id: "T5", role: "teacher", title: "A new tool with no training time",
-      setting: "Your school adopts a new AI tool for lesson resources. It comes with a one-page guide and no protected time to learn it.",
-      prompt: "What would you do?",
+      setting: "Your school has adopted an AI tool for lesson resources. It comes with a one-page guide and no training slot. The department meets on Thursday.",
+      prompt: "What do you do?",
       options: [
-        { text: "Skip it and carry on as before.", scale: "setting", level: 1 },
-        { text: "Ask for training time and a named contact for questions.", scale: "setting", level: 3 },
-        { text: "Ask for training time and propose a two-week trial with a small group of teachers, who report back.", scale: "setting", level: 4 },
-        { text: "Use it as the guide describes, without raising questions.", scale: "setting", level: 2 }
+        { id: "a", text: "Spend 20 minutes on it at home this week and mention it at Thursday's meeting if it helps.", scale: "setting", level: 2 },
+        { id: "b", text: "Ask your head of department whether the department can spend 15 minutes on Thursday trying the tool together.", scale: "setting", level: 3 },
+        { id: "c", text: "Propose that two or three volunteers pilot the tool for a month and report back on what it changed in their planning.", scale: "setting", level: 4 },
+        { id: "d", text: "Wait. If the tool is useful, training will probably be arranged later.", scale: "setting", level: 1 }
       ]
     },
     {
-      id: "L1", role: "leader", title: "Low trust in a staff survey",
-      setting: "Your staff survey shows that many teachers do not trust the AI tools the district has offered. Your next staff meeting is in two weeks.",
-      prompt: "What would you do?",
+      id: "L1", role: "leader", title: "Half the staff feel left out of a decision",
+      setting: "Your staff survey shows about half of teachers feel they were not consulted about the AI tools the district chose. Two of your strongest teachers already use them well.",
+      prompt: "What do you do next?",
       options: [
-        { text: "Schedule a training session for all staff.", scale: "setting", level: 2 },
-        { text: "Ask a volunteer group to pilot the tools with clear guardrails and report back.", scale: "setting", level: 3 },
-        { text: "Gather more input, name one decision owner, and set a date for the next decision.", scale: "setting", level: 4 },
-        { text: "Leave it alone. People will adapt as they go.", scale: "setting", level: 1 }
+        { id: "a", text: "Run a 30-minute session on the tools' features for all staff.", scale: "setting", level: 2 },
+        { id: "b", text: "Ask the two strong teachers to show their approach at the next meeting.", scale: "setting", level: 3 },
+        { id: "c", text: "Ask the teachers who feel left out what would make the tools worth trying, bring two options back to them, and set a date for the decision.", scale: "setting", level: 4 },
+        { id: "d", text: "Send a memo explaining the district's reasoning and leave questions for staff to raise.", scale: "setting", level: 1 }
       ]
     },
     {
-      id: "L2", role: "leader", title: "A parent's concern",
-      setting: "A parent emails to say they are worried about AI being used for homework feedback in their child's class.",
-      prompt: "How would you respond?",
+      id: "L2", role: "leader", title: "A parent says a tool is hurting her son",
+      setting: "A parent writes that AI feedback in English has made her son stop attempting his own paragraphs. She is upset and has copied the principal.",
+      prompt: "How do you respond?",
       options: [
-        { text: "Reply with a link to the policy and nothing else.", scale: "confidence", level: 2 },
-        { text: "Invite the parent to a conversation and explain what is used, why, and how families can ask questions.", scale: "confidence", level: 3 },
-        { text: "Forward the email to the teacher and ask them to reply.", scale: "confidence", level: 1 },
-        { text: "Meet with the parent, listen to the concern, and draft a short family FAQ together with a parent group.", scale: "confidence", level: 4 }
+        { id: "a", text: "Reply within the hour, thank her, and say the English teacher will call her tomorrow.", scale: "confidence", level: 3 },
+        { id: "b", text: "Reply with a summary of the school's AI policy and the uses it allows.", scale: "confidence", level: 2 },
+        { id: "c", text: "Ask the English lead to review the son's recent work and talk with the parent before you reply.", scale: "confidence", level: 4 },
+        { id: "d", text: "Forward the email to the English lead and let them handle it.", scale: "confidence", level: 1 }
       ]
     },
     {
-      id: "L3", role: "leader", title: "A platform before its review is done",
-      setting: "The district wants to start using a new AI platform this term, but the privacy and procurement review is not finished.",
-      prompt: "What would you recommend?",
+      id: "L3", role: "leader", title: "A platform before its privacy review",
+      setting: "The district wants every school on a new AI platform by January. Its privacy review is due in March, and two principals have already installed it.",
+      prompt: "What do you recommend?",
       options: [
-        { text: "Start using it across all schools now.", scale: "setting", level: 1 },
-        { text: "Pilot it without student data while the review finishes.", scale: "setting", level: 3 },
-        { text: "Pause until the review is complete, and name who decides and when.", scale: "setting", level: 4 },
-        { text: "Let each school decide and sort out the details later.", scale: "setting", level: 2 }
+        { id: "a", text: "Ask the two principals what they have learned, and pause new installs until the review is complete.", scale: "setting", level: 4 },
+        { id: "b", text: "Start with staff accounts only and no student data until the review is complete.", scale: "setting", level: 3 },
+        { id: "c", text: "Keep the January deadline and ask the review team to finish sooner.", scale: "setting", level: 2 },
+        { id: "d", text: "Follow the timeline as set. The review should catch anything serious.", scale: "setting", level: 1 }
       ]
     }
   ];
 
   // ----- In-memory state only. Each response is one person's picks; nothing is saved. -----
-  const state = { role: null, index: 0, picks: {}, responses: [] };
+  const state = { role: null, index: 0, picks: {}, orders: {}, responses: [] };
   const stage = document.getElementById("stage");
 
   // Synthetic demo group: 3 teachers and 2 leaders. Option indexes per scenario.
   const DEMO_GROUP = [
-    { role: "teacher", picks: { T1: 2, T2: 2, T3: 1, T4: 1, T5: 1 } },
-    { role: "teacher", picks: { T1: 3, T2: 1, T3: 2, T4: 2, T5: 2 } },
-    { role: "teacher", picks: { T1: 0, T2: 0, T3: 1, T4: 0, T5: 0 } },
-    { role: "leader",  picks: { L1: 1, L2: 3, L3: 2 } },
-    { role: "leader",  picks: { L1: 2, L2: 0, L3: 1 } }
+    { role: "teacher", picks: { T1: "c", T2: "d", T3: "c", T4: "b", T5: "b" } },
+    { role: "teacher", picks: { T1: "b", T2: "c", T3: "d", T4: "c", T5: "c" } },
+    { role: "teacher", picks: { T1: "a", T2: "a", T3: "b", T4: "a", T5: "d" } },
+    { role: "leader",  picks: { L1: "c", L2: "a", L3: "a" } },
+    { role: "leader",  picks: { L1: "b", L2: "c", L3: "b" } }
   ];
 
   // ----- Helpers -----
@@ -241,6 +241,18 @@
   function setStage(...nodes) { stage.replaceChildren(...nodes); }
   function scenariosFor(role) { return SCENARIOS.filter(s => s.role === role); }
   function scenarioById(id) { return SCENARIOS.find(s => s.id === id); }
+  // Shuffle each scenario's options once per respondent so position carries no meaning.
+  function orderFor(s) {
+    if (!state.orders[s.id]) {
+      const arr = s.options.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      state.orders[s.id] = arr;
+    }
+    return state.orders[s.id];
+  }
   function mean(arr) { return arr.reduce((a, b) => a + b, 0) / arr.length; }
   function toScore(meanLevel) { return Math.round(1 + 99 * ((meanLevel - 1) / 3)); }
 
@@ -249,8 +261,8 @@
     const n = state.responses.length;
     const buckets = { setting: [], confidence: [], applied: [], fluency: [] };
     state.responses.forEach(resp => {
-      Object.entries(resp.picks).forEach(([sid, optIndex]) => {
-        const o = scenarioById(sid).options[optIndex];
+      Object.entries(resp.picks).forEach(([sid, optId]) => {
+        const o = scenarioById(sid).options.find(opt => opt.id === optId);
         buckets[o.scale].push(o.level);
       });
     });
@@ -265,14 +277,14 @@
 
   // ----- Screens -----
   function renderRole() {
-    state.role = null; state.index = 0; state.picks = {};
+    state.role = null; state.index = 0; state.picks = {}; state.orders = {};
     const n = state.responses.length;
     setStage(
       el("h2", null, "Choose your role"),
       el("p", { class: "hint" }, "Scenarios are drawn from the work of each role. Your responses are combined with everyone else's into one school result."),
       el("div", { class: "role-grid" },
         ...Object.entries(ROLES).map(([key, r]) =>
-          el("button", { type: "button", onclick: () => { state.role = key; state.index = 0; state.picks = {}; renderScenario(); } },
+          el("button", { type: "button", onclick: () => { state.role = key; state.index = 0; state.picks = {}; state.orders = {}; renderScenario(); } },
             r.label,
             el("span", { class: "hint" }, scenariosFor(key).length + " scenarios")
           )
@@ -295,12 +307,12 @@
     const picked = state.picks[s.id];
     const isLast = state.index === list.length - 1;
 
-    const options = s.options.map((o, i) =>
+    const options = orderFor(s).map(o =>
       el("button", {
         type: "button",
-        class: "option" + (picked === i ? " selected" : ""),
-        "aria-pressed": picked === i ? "true" : "false",
-        onclick: () => { state.picks[s.id] = i; renderScenario(); }
+        class: "option" + (picked === o.id ? " selected" : ""),
+        "aria-pressed": picked === o.id ? "true" : "false",
+        onclick: () => { state.picks[s.id] = o.id; renderScenario(); }
       }, o.text)
     );
 
