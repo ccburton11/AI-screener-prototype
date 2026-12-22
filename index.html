@@ -4,95 +4,100 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>AI Innovation Index: School Score Prototype</title>
+<title>Role-based AI scenario screener: prototype</title>
 <style>
   :root {
     --ink: #1d2433; --muted: #5b6475; --line: #dfe3ea; --bg: #f6f7f9;
     --card: #ffffff; --accent: #2a5db0; --warn-bg: #fff4d6; --warn-ink: #6b4a00;
+    --picked: #e7efff;
   }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-         color: var(--ink); background: var(--bg); line-height: 1.45; }
+         color: var(--ink); background: var(--bg); line-height: 1.5; }
   header { background: var(--card); border-bottom: 1px solid var(--line); padding: 20px 24px; }
   header h1 { margin: 0 0 4px; font-size: 1.35rem; }
   header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
   .banner { background: var(--warn-bg); color: var(--warn-ink); border-bottom: 1px solid #f0d98c;
             padding: 12px 24px; font-size: 0.92rem; }
-  .banner strong { font-weight: 700; }
-  main { max-width: 1100px; margin: 0 auto; padding: 24px; display: grid; gap: 20px;
-         grid-template-columns: 1fr; }
-  @media (min-width: 900px) { main { grid-template-columns: 1.4fr 1fr; } }
-  section.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
-  section.card h2 { margin: 0 0 6px; font-size: 1.05rem; }
-  section.card > p.hint { margin: 0 0 14px; color: var(--muted); font-size: 0.9rem; }
-  fieldset { border: 0; padding: 0; margin: 0 0 18px; }
-  legend { font-weight: 650; font-size: 0.98rem; padding: 0; margin-bottom: 8px; }
-  .row { display: grid; grid-template-columns: 1fr 52px; gap: 10px; align-items: center;
-         margin: 8px 0; font-size: 0.9rem; }
-  .row label { color: var(--ink); }
-  .row output { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
-  input[type=range] { width: 100%; accent-color: var(--accent); }
-  .buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
-  button { font: inherit; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--accent);
+  main { max-width: 1100px; margin: 0 auto; padding: 24px; display: grid; gap: 20px; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { main { grid-template-columns: 1.6fr 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+  .card h2 { margin: 0 0 8px; font-size: 1.15rem; }
+  .card h3 { margin: 18px 0 6px; font-size: 1rem; }
+  .hint { color: var(--muted); font-size: 0.9rem; }
+  .progress { color: var(--muted); font-size: 0.85rem; margin: 0 0 4px; text-transform: uppercase; letter-spacing: .04em; }
+  .setting { background: #f1f4f9; border-left: 3px solid var(--accent); padding: 10px 14px; border-radius: 4px; }
+  .role-grid { display: grid; gap: 12px; grid-template-columns: 1fr; margin-top: 14px; }
+  @media (min-width: 560px) { .role-grid { grid-template-columns: 1fr 1fr; } }
+  .options { display: grid; gap: 10px; margin: 16px 0; }
+  .option { text-align: left; background: #fff; color: var(--ink); border: 1px solid var(--line);
+            padding: 12px 14px; font: inherit; }
+  .option:hover { border-color: var(--accent); }
+  .option.selected { background: var(--picked); border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+  button { font: inherit; padding: 9px 16px; border-radius: 6px; border: 1px solid var(--accent);
            background: var(--accent); color: #fff; cursor: pointer; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
   button.secondary { background: #fff; color: var(--accent); }
-  .score-box { text-align: center; padding: 14px 0 8px; }
-  .score-number { font-size: 3.4rem; font-weight: 750; color: var(--accent); font-variant-numeric: tabular-nums; }
-  .score-caption { color: var(--muted); font-size: 0.9rem; }
+  .role-grid button { text-align: left; padding: 16px; display: grid; gap: 4px; }
+  .buttons { display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap; margin-top: 8px; }
   .lens { margin: 14px 0; }
-  .lens-head { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 4px; }
+  .lens-head { display: flex; justify-content: space-between; font-size: 0.92rem; margin-bottom: 4px; gap: 12px; }
+  .lens-head .desc { display: block; color: var(--muted); font-size: 0.82rem; }
   .bar { height: 10px; background: #e8ecf3; border-radius: 6px; overflow: hidden; }
-  .bar > span { display: block; height: 100%; background: var(--accent); transition: width .2s; }
-  .weight { color: var(--muted); font-size: 0.8rem; }
+  .bar > span { display: block; height: 100%; background: var(--accent); }
+  .na { color: var(--muted); font-style: italic; font-size: 0.9rem; }
+  .overall { text-align: center; padding: 10px 0 14px; }
+  .overall .num { font-size: 3rem; font-weight: 750; color: var(--accent); font-variant-numeric: tabular-nums; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 8px; }
+  th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
   footer { max-width: 1100px; margin: 0 auto; padding: 0 24px 32px; color: var(--muted); font-size: 0.85rem; }
   footer ul { padding-left: 18px; }
+  ol.plain, ul.plain { padding-left: 18px; margin: 6px 0; }
 </style>
 </head>
 <body>
 
 <div class="banner" role="note">
-  <strong>Prototype, not a working tool.</strong> This page is a concept demonstration for a single school unit.
-  It does not collect, store, or transmit any data you enter. Scores are illustrative and are not comparable
-  to any real school, district, or state measure.
+  <strong>Prototype, not a working tool.</strong> This is a demonstration only. It is not a validated assessment
+  and must not be used to judge anyone. The scenarios and scoring keys are placeholders written for this demo.
+  Nothing you choose is saved, stored, or sent anywhere.
 </div>
 
 <header>
-  <h1>AI Innovation Index: school score prototype</h1>
-  <p>Enter illustrative values for one school. The page calculates a 1–100 demonstration score from four lenses.</p>
+  <h1>Role-based AI scenario screener</h1>
+  <p>Work through short, workplace-style scenarios. Each choice you make is converted into a level on four scales,
+     which are reported as scores from 1 to 100.</p>
 </header>
 
 <main>
-  <section class="card" aria-labelledby="inputs-title">
-    <h2 id="inputs-title">Inputs</h2>
-    <p class="hint">Values are held only in this browser tab and are discarded when you close or reload it.
-      Use the demo school to see an example.</p>
-    <div class="buttons" style="margin-bottom:14px">
-      <button type="button" id="btn-demo">Load demo school</button>
-      <button type="button" id="btn-reset" class="secondary">Reset to zero-ish baseline</button>
-    </div>
-    <div id="form"></div>
-  </section>
+  <section class="card" id="stage" aria-live="polite"></section>
 
-  <section class="card" aria-labelledby="result-title" aria-live="polite">
-    <h2 id="result-title">Demonstration score</h2>
-    <p class="hint">Equal lens weights are a placeholder. Weighting is a solutions-design decision.</p>
-    <div class="score-box">
-      <div class="score-number" id="score">–</div>
-      <div class="score-caption">out of 100 (prototype scale, 1 to 100)</div>
-    </div>
-    <div id="lenses"></div>
-    <p class="hint" style="margin-top:16px">Calculation: each lens is scaled to 0–1. The composite is the weighted sum of lenses,
-      mapped to 1–100 as 1 + 99 × composite.</p>
-  </section>
+  <aside class="card" aria-labelledby="how-title">
+    <h2 id="how-title">How scoring works in this demo</h2>
+    <ol class="plain">
+      <li>Each option in a scenario is tagged to one scale and to one of four levels: Starting, Developing, Established, or Leading.</li>
+      <li>For each scale, your levels are averaged and converted to a 1–100 score.</li>
+      <li>The overall score is the average of the scales assessed in your role.</li>
+    </ol>
+    <h3>The four scales</h3>
+    <ul class="plain">
+      <li><strong>Setting and support:</strong> how the conditions around you make AI use workable.</li>
+      <li><strong>Confidence and trust:</strong> how you talk about AI with colleagues, families, and the community.</li>
+      <li><strong>Applied skill:</strong> how you use AI in the substance of your work, with judgment.</li>
+      <li><strong>Hands-on fluency:</strong> how you build, connect, and check AI tools safely.</li>
+    </ul>
+    <p class="hint">Scoring keys are shown in the results for transparency in this prototype. A live tool would need its own decision on whether to show them.</p>
+  </aside>
 </main>
 
 <footer>
   <p><strong>Important limitations</strong></p>
   <ul>
-    <li>Prototype only. No real school, student, or staff data is used, collected, stored, or transmitted.</li>
-    <li>The lenses, items, and scale conversions are drafts drawn from the Index measures and rubrics. They are not validated.</li>
-    <li>Usage-based inputs measure implementation, not impact, and can be gamed. They are shown here only to illustrate the concept.</li>
-    <li>The 1–100 score is a placeholder for discussion. It must not be used for decisions about schools, educators, or students.</li>
+    <li>Prototype only. No choices, results, or personal details are collected, stored, or transmitted.</li>
+    <li>Scenarios are illustrative. Scoring keys are not validated against any measure or population.</li>
+    <li>Scores describe responses to hypothetical situations. They do not describe actual practice or performance.</li>
+    <li>The 1–100 scale is a placeholder for discussion and must not inform decisions about people.</li>
   </ul>
 </footer>
 
@@ -100,177 +105,269 @@
 (function () {
   "use strict";
 
-  // ----- Placeholder weights (design decision pending) -----
-  const WEIGHTS = { conditions: 0.25, empowerment: 0.25, capability: 0.25, implementation: 0.25 };
+  // ----- Scales (names and descriptions are original to this prototype) -----
+  const SCALES = {
+    setting:    { name: "Setting and support",   desc: "How the conditions around you make AI use workable." },
+    confidence: { name: "Confidence and trust",   desc: "How you talk about AI with colleagues, families, and the community." },
+    applied:    { name: "Applied skill",          desc: "How you use AI in the substance of your work, with judgment." },
+    fluency:    { name: "Hands-on fluency",       desc: "How you build, connect, and check AI tools safely." }
+  };
+  const LEVEL_LABELS = ["Starting", "Developing", "Established", "Leading"];
 
-  // ----- Input definitions -----
-  // scale: [min, max, step]; "norm" maps a raw value to 0–1 for its scale.
-  const LENSES = [
+  const ROLES = {
+    teacher: { label: "Classroom teacher" },
+    leader:  { label: "School leader" }
+  };
+
+  // ----- Scenarios. Each option: text, scale, level (1–4). -----
+  const SCENARIOS = [
     {
-      key: "conditions", title: "Conditions (leadership)",
-      note: "Rubric levels 1–4, averaged. Stand-in for district, SEA, and network condition-setting items.",
-      items: [
-        { id: "cond_vision",     label: "Shared AI vision communicated to staff",      min: 1, max: 4, step: 1, norm: "level" },
-        { id: "cond_governance", label: "Cross-functional AI governance in place",     min: 1, max: 4, step: 1, norm: "level" },
-        { id: "cond_capacity",   label: "Dedicated AI leader with time to lead",       min: 1, max: 4, step: 1, norm: "level" },
-        { id: "cond_data",       label: "Data collected to inform AI decisions",       min: 1, max: 4, step: 1, norm: "level" }
+      id: "T1", role: "teacher", title: "Planning a lesson for mixed reading levels",
+      setting: "Your class of 28 spans three reading levels. You have 45 minutes tomorrow and want a short text-based activity.",
+      prompt: "Which approach best describes what you would do?",
+      options: [
+        { text: "Ask an assistant for a complete lesson and teach it as written.", scale: "applied", level: 1 },
+        { text: "Ask for a draft, then change the pacing and examples for your students before using it.", scale: "applied", level: 3 },
+        { text: "Ask for a draft, check it against your standards and last week's student work, and ask the assistant to point out where the activity might confuse students.", scale: "applied", level: 4 },
+        { text: "Plan it yourself. It takes longer, but you know exactly what it contains.", scale: "applied", level: 2 }
       ]
     },
     {
-      key: "empowerment", title: "Empowerment and sentiment",
-      note: "Pulse items on a 1–5 agreement scale, averaged across staff and family items.",
-      items: [
-        { id: "emp_leaders",   label: "Staff: leaders encourage responsible AI innovation", min: 1, max: 5, step: 1, norm: "likert" },
-        { id: "emp_discuss",   label: "Staff: my team openly discusses AI",                 min: 1, max: 5, step: 1, norm: "likert" },
-        { id: "emp_capacity",  label: "Staff: organization invests in my AI capacity",      min: 1, max: 5, step: 1, norm: "likert" },
-        { id: "emp_efficacy",  label: "Staff: AI tools help me perform my role",            min: 1, max: 5, step: 1, norm: "likert" },
-        { id: "fam_outlook",   label: "Family: AI skill will matter for my child",          min: 1, max: 5, step: 1, norm: "likert" },
-        { id: "fam_readiness", label: "Family: school is helping my child use AI well",     min: 1, max: 5, step: 1, norm: "likert" }
+      id: "T2", role: "teacher", title: "A data-handling question with no clear guidance",
+      setting: "You want help sorting students' reading-check scores into groups. The school's guidance does not say whether a tool may see student names or scores.",
+      prompt: "What would you do first?",
+      options: [
+        { text: "Paste the scores in with names so the groups are easier to track.", scale: "fluency", level: 1 },
+        { text: "Keep the work to the tools the school has approved, and do not use the assistant for this task.", scale: "fluency", level: 3 },
+        { text: "Remove identifiers, use only the approved tool, and send the gap to your leader with a specific question.", scale: "fluency", level: 4 },
+        { text: "Wait until someone tells you what is allowed.", scale: "fluency", level: 2 }
       ]
     },
     {
-      key: "capability", title: "Capability",
-      note: "Student agency (1–5), applied literacy domains (1–4), and staff technical literacy tier (1–4).",
-      items: [
-        { id: "agency_1",  label: "Student: school has real conversations about AI",       min: 1, max: 5, step: 1, norm: "likert" },
-        { id: "agency_2",  label: "Student: learning to use AI to strengthen own thinking", min: 1, max: 5, step: 1, norm: "likert" },
-        { id: "agency_3",  label: "Student: learning to design and build with AI",         min: 1, max: 5, step: 1, norm: "likert" },
-        { id: "lit_d1",    label: "Applied literacy: interaction quality (rubric 1–4)",    min: 1, max: 4, step: 1, norm: "level" },
-        { id: "lit_d2",    label: "Applied literacy: application to writing (rubric 1–4)", min: 1, max: 4, step: 1, norm: "level" },
-        { id: "tech_tier", label: "Staff technical AI literacy, average tier (1–4)",       min: 1, max: 4, step: 0.1, norm: "level" }
+      id: "T3", role: "teacher", title: "A colleague is skeptical",
+      setting: "At lunch, a colleague says AI tools are a shortcut that weakens student thinking, and asks what you use them for.",
+      prompt: "How would you respond?",
+      options: [
+        { text: "Agree, and keep your own AI use to yourself.", scale: "confidence", level: 1 },
+        { text: "Say you are not sure yet, but you are willing to compare notes.", scale: "confidence", level: 2 },
+        { text: "Describe one case where it helped and one where it did not, so the conversation is specific.", scale: "confidence", level: 3 },
+        { text: "Show a routine you use with a built-in check, and invite your colleague to test it with you.", scale: "confidence", level: 4 }
       ]
     },
     {
-      key: "implementation", title: "Implementation evidence",
-      note: "Percentages from aggregate, metadata-only usage. Implementation, not impact.",
-      items: [
-        { id: "impl_active",   label: "Share of staff active this term (%)",           min: 0, max: 100, step: 1, norm: "pct" },
-        { id: "impl_breadth",  label: "Share of subject areas with use (%)",           min: 0, max: 100, step: 1, norm: "pct" },
-        { id: "impl_depth",    label: "Share of sessions using multi-step work (%)",   min: 0, max: 100, step: 1, norm: "pct" },
-        { id: "impl_feedback", label: "Share of live feedback rated helpful (%)",      min: 0, max: 100, step: 1, norm: "pct" }
+      id: "T4", role: "teacher", title: "Building a small helper for feedback drafts",
+      setting: "You want a simple tool that sorts draft feedback comments by theme so you can review them faster.",
+      prompt: "What is your plan?",
+      options: [
+        { text: "Ask an assistant to write the tool and start using it with real student drafts.", scale: "fluency", level: 1 },
+        { text: "Build a small version with made-up sample comments and test it before anything else.", scale: "fluency", level: 3 },
+        { text: "Before sharing it, write down what data it touches, what happens if it fails, and who will maintain it.", scale: "fluency", level: 4 },
+        { text: "Ask IT whether this is allowed, and do not build anything until they reply.", scale: "fluency", level: 2 }
+      ]
+    },
+    {
+      id: "T5", role: "teacher", title: "A new tool with no training time",
+      setting: "Your school adopts a new AI tool for lesson resources. It comes with a one-page guide and no protected time to learn it.",
+      prompt: "What would you do?",
+      options: [
+        { text: "Skip it and carry on as before.", scale: "setting", level: 1 },
+        { text: "Ask for training time and a named contact for questions.", scale: "setting", level: 3 },
+        { text: "Ask for training time and propose a two-week trial with a small group of teachers, who report back.", scale: "setting", level: 4 },
+        { text: "Use it as the guide describes, without raising questions.", scale: "setting", level: 2 }
+      ]
+    },
+    {
+      id: "L1", role: "leader", title: "Low trust in a staff survey",
+      setting: "Your staff survey shows that many teachers do not trust the AI tools the district has offered. Your next staff meeting is in two weeks.",
+      prompt: "What would you do?",
+      options: [
+        { text: "Schedule a training session for all staff.", scale: "setting", level: 2 },
+        { text: "Ask a volunteer group to pilot the tools with clear guardrails and report back.", scale: "setting", level: 3 },
+        { text: "Gather more input, name one decision owner, and set a date for the next decision.", scale: "setting", level: 4 },
+        { text: "Leave it alone. People will adapt as they go.", scale: "setting", level: 1 }
+      ]
+    },
+    {
+      id: "L2", role: "leader", title: "A parent's concern",
+      setting: "A parent emails to say they are worried about AI being used for homework feedback in their child's class.",
+      prompt: "How would you respond?",
+      options: [
+        { text: "Reply with a link to the policy and nothing else.", scale: "confidence", level: 2 },
+        { text: "Invite the parent to a conversation and explain what is used, why, and how families can ask questions.", scale: "confidence", level: 3 },
+        { text: "Forward the email to the teacher and ask them to reply.", scale: "confidence", level: 1 },
+        { text: "Meet with the parent, listen to the concern, and draft a short family FAQ together with a parent group.", scale: "confidence", level: 4 }
+      ]
+    },
+    {
+      id: "L3", role: "leader", title: "A platform before its review is done",
+      setting: "The district wants to start using a new AI platform this term, but the privacy and procurement review is not finished.",
+      prompt: "What would you recommend?",
+      options: [
+        { text: "Start using it across all schools now.", scale: "setting", level: 1 },
+        { text: "Pilot it without student data while the review finishes.", scale: "setting", level: 3 },
+        { text: "Pause until the review is complete, and name who decides and when.", scale: "setting", level: 4 },
+        { text: "Let each school decide and sort out the details later.", scale: "setting", level: 2 }
       ]
     }
   ];
 
-  const DEMO = {
-    cond_vision: 2, cond_governance: 3, cond_capacity: 2, cond_data: 2,
-    emp_leaders: 4, emp_discuss: 3, emp_capacity: 4, emp_efficacy: 3, fam_outlook: 3, fam_readiness: 3,
-    agency_1: 4, agency_2: 3, agency_3: 3, lit_d1: 3, lit_d2: 2, tech_tier: 2.5,
-    impl_active: 60, impl_breadth: 45, impl_depth: 35, impl_feedback: 50
-  };
+  // ----- State: lives only in this page's memory -----
+  const state = { role: null, index: 0, picks: {} };
+  const stage = document.getElementById("stage");
 
-  const ZERO = {};
-  LENSES.forEach(l => l.items.forEach(i => { ZERO[i.id] = i.norm === "pct" ? 0 : i.min; }));
-
-  // ----- Build form -----
-  const form = document.getElementById("form");
-  LENSES.forEach(lens => {
-    const fs = document.createElement("fieldset");
-    const lg = document.createElement("legend");
-    lg.textContent = lens.title;
-    fs.appendChild(lg);
-    const note = document.createElement("p");
-    note.className = "hint";
-    note.textContent = lens.note;
-    note.style.margin = "0 0 6px";
-    fs.appendChild(note);
-    lens.items.forEach(item => {
-      const row = document.createElement("div");
-      row.className = "row";
-      const label = document.createElement("label");
-      label.htmlFor = item.id;
-      label.textContent = item.label;
-      const input = document.createElement("input");
-      input.type = "range";
-      input.id = item.id;
-      input.min = item.min; input.max = item.max; input.step = item.step;
-      const out = document.createElement("output");
-      out.htmlFor = item.id;
-      out.id = item.id + "_out";
-      input.addEventListener("input", update);
-      row.append(label, input, out);
-      fs.appendChild(row);
+  // ----- Helpers -----
+  function el(tag, attrs, ...kids) {
+    const node = document.createElement(tag);
+    Object.entries(attrs || {}).forEach(([k, v]) => {
+      if (v == null || v === false) return;
+      if (k === "class") node.className = v;
+      else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+      else node.setAttribute(k, v === true ? "" : String(v));
     });
-    form.appendChild(fs);
-  });
-
-  // ----- Scoring -----
-  function get(id) { return parseFloat(document.getElementById(id).value); }
-
-  function normalize(value, item) {
-    if (item.norm === "pct") return value / 100;
-    if (item.norm === "likert") return (value - 1) / 4;   // 1–5 → 0–1
-    return (value - 1) / (item.max - 1);                  // 1–4 → 0–1
+    kids.forEach(kid => {
+      if (kid == null) return;
+      node.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+    });
+    return node;
   }
-
+  function setStage(...nodes) { stage.replaceChildren(...nodes); }
+  function scenariosFor(role) { return SCENARIOS.filter(s => s.role === role); }
   function mean(arr) { return arr.reduce((a, b) => a + b, 0) / arr.length; }
+  function toScore(meanLevel) { return Math.round(1 + 99 * ((meanLevel - 1) / 3)); }
 
-  function lensScores() {
-    const out = {};
-    LENSES.forEach(lens => {
-      const vals = lens.items.map(i => normalize(get(i.id), i));
-      out[lens.key] = mean(vals);
+  // ----- Screens -----
+  function renderRole() {
+    state.role = null; state.index = 0; state.picks = {};
+    setStage(
+      el("h2", null, "Step 1: choose your role"),
+      el("p", { class: "hint" }, "Scenarios are drawn from the work of each role. Your choices, not free text, drive the scores."),
+      el("div", { class: "role-grid" },
+        ...Object.entries(ROLES).map(([key, r]) =>
+          el("button", { type: "button", onclick: () => { state.role = key; state.index = 0; renderScenario(); } },
+            r.label,
+            el("span", { class: "hint" }, scenariosFor(key).length + " scenarios")
+          )
+        )
+      ),
+      el("p", { class: "hint", style: "margin-top:16px" }, "Student scenarios are not part of this prototype.")
+    );
+  }
+
+  function renderScenario() {
+    const list = scenariosFor(state.role);
+    const s = list[state.index];
+    const picked = state.picks[s.id];
+    const isLast = state.index === list.length - 1;
+
+    const options = s.options.map((o, i) =>
+      el("button", {
+        type: "button",
+        class: "option" + (picked === i ? " selected" : ""),
+        "aria-pressed": picked === i ? "true" : "false",
+        onclick: () => { state.picks[s.id] = i; renderScenario(); }
+      }, o.text)
+    );
+
+    const nextAttrs = {
+      type: "button",
+      onclick: () => {
+        if (isLast) renderResults();
+        else { state.index++; renderScenario(); }
+      }
+    };
+    if (picked == null) nextAttrs.disabled = "disabled";
+
+    const backAttrs = {
+      type: "button", class: "secondary",
+      onclick: () => {
+        if (state.index > 0) { state.index--; renderScenario(); }
+        else renderRole();
+      }
+    };
+
+    setStage(
+      el("p", { class: "progress" }, `Scenario ${state.index + 1} of ${list.length} · ${ROLES[state.role].label}`),
+      el("h2", null, s.title),
+      el("p", { class: "setting" }, s.setting),
+      el("p", null, s.prompt),
+      el("div", { class: "options" }, ...options),
+      el("div", { class: "buttons" },
+        el("button", backAttrs, "Back"),
+        el("button", nextAttrs, isLast ? "See results" : "Next scenario")
+      )
+    );
+  }
+
+  function computeResults() {
+    const buckets = { setting: [], confidence: [], applied: [], fluency: [] };
+    const rows = [];
+    scenariosFor(state.role).forEach(s => {
+      const i = state.picks[s.id];
+      if (i == null) return;
+      const o = s.options[i];
+      buckets[o.scale].push(o.level);
+      rows.push({ scenario: s.title, choice: o.text, scale: o.scale, level: o.level });
     });
-    // Capability: average of three sub-groups so that the 3 agency items do not dominate.
-    const agency = mean(["agency_1", "agency_2", "agency_3"].map(id => normalize(get(id), { norm: "likert" })));
-    const literacy = mean(["lit_d1", "lit_d2"].map(id => normalize(get(id), { norm: "level", min: 1, max: 4 })));
-    const tech = normalize(get("tech_tier"), { norm: "level", min: 1, max: 4 });
-    out.capability = mean([agency, literacy, tech]);
-    return out;
-  }
-
-  function update() {
-    LENSES.forEach(lens => lens.items.forEach(item => {
-      const v = get(item.id);
-      const suffix = item.norm === "pct" ? "%" : "";
-      document.getElementById(item.id + "_out").textContent = (Number.isInteger(v) ? v : v.toFixed(1)) + suffix;
-    }));
-    const lens = lensScores();
-    let composite = 0;
-    Object.keys(WEIGHTS).forEach(k => composite += WEIGHTS[k] * lens[k]);
-    const score = Math.min(100, Math.max(1, Math.round(1 + 99 * composite)));
-    document.getElementById("score").textContent = score;
-    renderLenses(lens);
-  }
-
-  function renderLenses(lens) {
-    const box = document.getElementById("lenses");
-    box.textContent = "";
-    LENSES.forEach(l => {
-      const wrap = document.createElement("div");
-      wrap.className = "lens";
-      const head = document.createElement("div");
-      head.className = "lens-head";
-      const name = document.createElement("span");
-      name.textContent = l.title;
-      const val = document.createElement("span");
-      val.textContent = Math.round(lens[l.key] * 100) + " / 100  ";
-      const w = document.createElement("span");
-      w.className = "weight";
-      w.textContent = "weight " + Math.round(WEIGHTS[l.key] * 100) + "%";
-      val.appendChild(w);
-      head.append(name, val);
-      const bar = document.createElement("div");
-      bar.className = "bar";
-      const fill = document.createElement("span");
-      fill.style.width = Math.round(lens[l.key] * 100) + "%";
-      bar.appendChild(fill);
-      wrap.append(head, bar);
-      box.appendChild(wrap);
+    const scales = {};
+    Object.keys(buckets).forEach(k => {
+      if (buckets[k].length) scales[k] = toScore(mean(buckets[k]));
     });
+    const vals = Object.values(scales);
+    const overall = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
+    return { scales, overall, rows };
   }
 
-  function setValues(values) {
-    LENSES.forEach(l => l.items.forEach(i => {
-      document.getElementById(i.id).value = values[i.id];
-    }));
-    update();
+  function renderResults() {
+    const { scales, overall, rows } = computeResults();
+
+    const scaleBlocks = Object.keys(SCALES).map(key => {
+      const info = SCALES[key];
+      if (scales[key] == null) {
+        return el("div", { class: "lens" },
+          el("div", { class: "lens-head" }, el("span", null, info.name)),
+          el("p", { class: "na" }, "Not assessed in this role.")
+        );
+      }
+      return el("div", { class: "lens" },
+        el("div", { class: "lens-head" },
+          el("span", null, info.name, el("span", { class: "desc" }, info.desc)),
+          el("span", null, scales[key] + " / 100")
+        ),
+        el("div", { class: "bar" }, el("span", { style: `width:${scales[key]}%` }))
+      );
+    });
+
+    const table = el("table", null,
+      el("thead", null, el("tr", null,
+        el("th", null, "Scenario"), el("th", null, "Your choice"), el("th", null, "Scale"), el("th", null, "Level"))),
+      el("tbody", null, ...rows.map(r =>
+        el("tr", null,
+          el("td", null, r.scenario),
+          el("td", null, r.choice),
+          el("td", null, SCALES[r.scale].name),
+          el("td", null, `${r.level} · ${LEVEL_LABELS[r.level - 1]}`)
+        )
+      ))
+    );
+
+    setStage(
+      el("h2", null, "Your demonstration results"),
+      el("p", { class: "hint" }, "Illustrative only. These scores describe responses to hypothetical scenarios and do not assess you."),
+      el("div", { class: "overall" },
+        el("div", { class: "num" }, overall == null ? "–" : String(overall)),
+        el("div", { class: "hint" }, "Overall, 1 to 100 (average of assessed scales)")
+      ),
+      ...scaleBlocks,
+      el("h3", null, "How your choices were scored"),
+      table,
+      el("div", { class: "buttons", style: "margin-top:18px" },
+        el("button", { type: "button", class: "secondary", onclick: () => renderScenario() }, "Review scenarios"),
+        el("button", { type: "button", onclick: () => renderRole() }, "Start over")
+      )
+    );
   }
 
-  document.getElementById("btn-demo").addEventListener("click", () => setValues(DEMO));
-  document.getElementById("btn-reset").addEventListener("click", () => setValues(ZERO));
-
-  setValues(DEMO);
+  renderRole();
 })();
 </script>
 </body>

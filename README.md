@@ -1,40 +1,39 @@
 # AI-screener-prototype
 
+**This is a prototype, not a working tool.** It is a demonstration of a role-based screener: short workplace scenarios whose answer choices are converted into levels on four scales, reported as scores from 1 to 100.
 
-**This is a prototype, not a working tool.** It demonstrates how one school unit could be scored on a 1–100 scale from four lenses. It is not connected to any real data source.
+It is not a validated assessment. Do not use it to judge anyone.
 
 ## What it does
 
-- Lets you enter illustrative values for one school across four lenses: conditions, empowerment and sentiment, capability, and implementation evidence.
-- Calculates a demonstration score from 1 to 100 with placeholder equal weights.
-- Runs entirely in the browser as a single static HTML file, with no server, no backend, no external requests, and no analytics.
+- Lets you choose a role (classroom teacher or school leader).
+- Presents short, workplace-style scenarios. Each answer is a choice, not free text.
+- Tags each option to one of four scales and one of four levels (Starting, Developing, Established, Leading).
+- Reports a score from 1 to 100 for each scale, plus an overall score, and shows how each choice was scored.
+- Runs entirely in the browser as one static HTML file, with no server, no backend, no external requests, and no analytics.
 
 ## What it does not do
 
-- It does not collect, store, or transmit any data you enter. Values exist only in the open browser tab and are discarded on reload.
-- It does not use real school, student, or staff data.
-- It does not validate the measures, items, or scale conversions. These are drafts drawn from the Index measures and rubrics.
-- It does not implement the screening agent, usage logging, or transcript scoring.
+- It does not collect, store, or transmit any choice or personal detail. Answers live only in the open browser tab and are discarded on reload.
+- It does not include student scenarios, free-text responses, or transcript analysis.
+- It does not validate scenarios, scoring keys, or scale conversions. All of them are placeholders written for this demo.
+- It does not roll results up to a school, district, or state. A school-level roll-up is a later design step.
 
 ## Scoring (placeholder)
 
-1. Each lens is scaled to 0–1:
-   - Rubric levels 1–4: `(level − 1) / 3`
-   - Likert items 1–5: `(value − 1) / 4`
-   - Percentages: `value / 100`
-2. Capability is the mean of three parts: student agency, applied literacy, and staff technical literacy.
-3. The composite is the weighted sum of lenses, with equal weights of 0.25 each.
-4. The 1–100 score is `1 + 99 × composite`, rounded.
+1. Each choice carries a scale and a level from 1 to 4.
+2. For each scale, the levels you chose are averaged.
+3. Each scale score is `1 + 99 × (average − 1) / 3`, rounded.
+4. The overall score is the average of the scales assessed in your role.
 
-Weights and conversions are a solutions-design decision and are expected to change.
+Scales not covered by a role's scenarios are shown as "not assessed in this role." Weights, keys, and conversions are design decisions for later work.
 
 ## Running it
 
 Open `index.html` in a browser. No build step or installation is required.
 
-## Status and limitations
+## Limitations
 
-- Concept demonstration only. Not for decisions about schools, educators, or students.
-- Usage-based inputs measure implementation, not impact, and can be gamed.
-- Scores are not comparable to any real school, district, or state measure.
-
+- Scores describe responses to hypothetical scenarios. They do not describe actual practice.
+- Scoring keys are shown in the results for transparency in this prototype. A live tool would need to decide whether to show them.
+- Assessing individuals raises consent, fairness, and employment questions that a live tool would need to address before use.
