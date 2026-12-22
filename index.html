@@ -30,8 +30,7 @@
   .role-grid { display: grid; gap: 12px; grid-template-columns: 1fr; margin-top: 14px; }
   @media (min-width: 560px) { .role-grid { grid-template-columns: 1fr 1fr; } }
   .options { display: grid; gap: 10px; margin: 16px 0; }
-  .option { text-align: left; background: #fff; color: var(--ink); border: 1px solid var(--line);
-            padding: 12px 14px; font: inherit; }
+  .option { text-align: left; background: #fff; color: var(--ink); border: 1px solid var(--line); padding: 12px 14px; font: inherit; }
   .option:hover { border-color: var(--accent); }
   .option.selected { background: var(--picked); border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
   button { font: inherit; padding: 9px 16px; border-radius: 6px; border: 1px solid var(--accent);
@@ -40,6 +39,7 @@
   button.secondary { background: #fff; color: var(--accent); }
   .role-grid button { text-align: left; padding: 16px; display: grid; gap: 4px; }
   .buttons { display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap; margin-top: 8px; }
+  .buttons.wrap { justify-content: flex-start; }
   .lens { margin: 14px 0; }
   .lens-head { display: flex; justify-content: space-between; font-size: 0.92rem; margin-bottom: 4px; gap: 12px; }
   .lens-head .desc { display: block; color: var(--muted); font-size: 0.82rem; }
@@ -48,9 +48,7 @@
   .na { color: var(--muted); font-style: italic; font-size: 0.9rem; }
   .overall { text-align: center; padding: 10px 0 14px; }
   .overall .num { font-size: 3rem; font-weight: 750; color: var(--accent); font-variant-numeric: tabular-nums; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 8px; }
-  th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { color: var(--muted); font-weight: 600; }
+  .notice { background: #f1f4f9; border-radius: 6px; padding: 12px 14px; font-size: 0.92rem; }
   footer { max-width: 1100px; margin: 0 auto; padding: 0 24px 32px; color: var(--muted); font-size: 0.85rem; }
   footer ul { padding-left: 18px; }
   ol.plain, ul.plain { padding-left: 18px; margin: 6px 0; }
@@ -60,44 +58,45 @@
 
 <div class="banner" role="note">
   <strong>Prototype, not a working tool.</strong> This is a demonstration only. It is not a validated assessment
-  and must not be used to judge anyone. The scenarios and scoring keys are placeholders written for this demo.
-  Nothing you choose is saved, stored, or sent anywhere.
+  and must not be used to judge anyone. Scenarios and scoring keys are placeholders. Responses stay in this browser
+  tab and are discarded on reload. Individual scores are never shown. Responses are combined into one school result.
 </div>
 
 <header>
   <h1>Role-based AI scenario screener</h1>
-  <p>Work through short, workplace-style scenarios. Each choice you make is converted into a level on four scales,
-     which are reported as scores from 1 to 100.</p>
+  <p>Staff work through short workplace scenarios. Their responses are combined into one school-level score from 1 to 100.</p>
 </header>
 
 <main>
   <section class="card" id="stage" aria-live="polite"></section>
 
   <aside class="card" aria-labelledby="how-title">
-    <h2 id="how-title">How scoring works in this demo</h2>
+    <h2 id="how-title">How this works in the prototype</h2>
     <ol class="plain">
-      <li>Each option in a scenario is tagged to one scale and to one of four levels: Starting, Developing, Established, or Leading.</li>
-      <li>For each scale, your levels are averaged and converted to a 1–100 score.</li>
-      <li>The overall score is the average of the scales assessed in your role.</li>
+      <li>Each person completes the scenarios for their role. Their choices are added to the school's responses.</li>
+      <li>Each choice is tagged to one of four scales and one of four levels: Starting, Developing, Established, or Leading.</li>
+      <li>Levels are pooled across all responses for each scale and converted to a 1–100 score.</li>
+      <li>The school score is the average of the scales. It is shown only when at least 5 people have responded.</li>
     </ol>
     <h3>The four scales</h3>
     <ul class="plain">
-      <li><strong>Setting and support:</strong> how the conditions around you make AI use workable.</li>
-      <li><strong>Confidence and trust:</strong> how you talk about AI with colleagues, families, and the community.</li>
-      <li><strong>Applied skill:</strong> how you use AI in the substance of your work, with judgment.</li>
-      <li><strong>Hands-on fluency:</strong> how you build, connect, and check AI tools safely.</li>
+      <li><strong>Setting and support:</strong> how the conditions around people make AI use workable.</li>
+      <li><strong>Confidence and trust:</strong> how people talk about AI with colleagues, families, and the community.</li>
+      <li><strong>Applied skill:</strong> how people use AI in the substance of their work, with judgment.</li>
+      <li><strong>Hands-on fluency:</strong> how people build, connect, and check AI tools safely.</li>
     </ul>
-    <p class="hint">Scoring keys are shown in the results for transparency in this prototype. A live tool would need its own decision on whether to show them.</p>
+    <h3>Why there are no individual scores or role breakdowns</h3>
+    <p class="hint">Individual scores would be evaluative. Breaking results down by role could also identify a single person in a small group. The school result is the only output.</p>
   </aside>
 </main>
 
 <footer>
   <p><strong>Important limitations</strong></p>
   <ul>
-    <li>Prototype only. No choices, results, or personal details are collected, stored, or transmitted.</li>
-    <li>Scenarios are illustrative. Scoring keys are not validated against any measure or population.</li>
-    <li>Scores describe responses to hypothetical situations. They do not describe actual practice or performance.</li>
-    <li>The 1–100 scale is a placeholder for discussion and must not inform decisions about people.</li>
+    <li>Prototype only. Nothing is collected, stored, or transmitted. The demo group is synthetic and does not represent real people.</li>
+    <li>Scenarios describe hypothetical situations. Scores do not describe actual practice.</li>
+    <li>Scoring keys and the 5-response minimum are placeholders and are not validated.</li>
+    <li>Any real use would need consent, governance, and fairness review before the school result informs decisions.</li>
   </ul>
 </footer>
 
@@ -105,14 +104,14 @@
 (function () {
   "use strict";
 
-  // ----- Scales (names and descriptions are original to this prototype) -----
+  const MIN_RESPONSES = 5;   // placeholder: smallest group a school result is shown for
+
   const SCALES = {
-    setting:    { name: "Setting and support",   desc: "How the conditions around you make AI use workable." },
-    confidence: { name: "Confidence and trust",   desc: "How you talk about AI with colleagues, families, and the community." },
-    applied:    { name: "Applied skill",          desc: "How you use AI in the substance of your work, with judgment." },
-    fluency:    { name: "Hands-on fluency",       desc: "How you build, connect, and check AI tools safely." }
+    setting:    { name: "Setting and support",  desc: "How the conditions around people make AI use workable." },
+    confidence: { name: "Confidence and trust",  desc: "How people talk about AI with colleagues, families, and the community." },
+    applied:    { name: "Applied skill",         desc: "How people use AI in the substance of their work, with judgment." },
+    fluency:    { name: "Hands-on fluency",      desc: "How people build, connect, and check AI tools safely." }
   };
-  const LEVEL_LABELS = ["Starting", "Developing", "Established", "Leading"];
 
   const ROLES = {
     teacher: { label: "Classroom teacher" },
@@ -211,9 +210,18 @@
     }
   ];
 
-  // ----- State: lives only in this page's memory -----
-  const state = { role: null, index: 0, picks: {} };
+  // ----- In-memory state only. Each response is one person's picks; nothing is saved. -----
+  const state = { role: null, index: 0, picks: {}, responses: [] };
   const stage = document.getElementById("stage");
+
+  // Synthetic demo group: 3 teachers and 2 leaders. Option indexes per scenario.
+  const DEMO_GROUP = [
+    { role: "teacher", picks: { T1: 2, T2: 2, T3: 1, T4: 1, T5: 1 } },
+    { role: "teacher", picks: { T1: 3, T2: 1, T3: 2, T4: 2, T5: 2 } },
+    { role: "teacher", picks: { T1: 0, T2: 0, T3: 1, T4: 0, T5: 0 } },
+    { role: "leader",  picks: { L1: 1, L2: 3, L3: 2 } },
+    { role: "leader",  picks: { L1: 2, L2: 0, L3: 1 } }
+  ];
 
   // ----- Helpers -----
   function el(tag, attrs, ...kids) {
@@ -232,24 +240,52 @@
   }
   function setStage(...nodes) { stage.replaceChildren(...nodes); }
   function scenariosFor(role) { return SCENARIOS.filter(s => s.role === role); }
+  function scenarioById(id) { return SCENARIOS.find(s => s.id === id); }
   function mean(arr) { return arr.reduce((a, b) => a + b, 0) / arr.length; }
   function toScore(meanLevel) { return Math.round(1 + 99 * ((meanLevel - 1) / 3)); }
+
+  // ----- School-level aggregation: levels pooled across all responses per scale -----
+  function computeSchoolResult() {
+    const n = state.responses.length;
+    const buckets = { setting: [], confidence: [], applied: [], fluency: [] };
+    state.responses.forEach(resp => {
+      Object.entries(resp.picks).forEach(([sid, optIndex]) => {
+        const o = scenarioById(sid).options[optIndex];
+        buckets[o.scale].push(o.level);
+      });
+    });
+    const scales = {};
+    Object.keys(buckets).forEach(k => {
+      if (buckets[k].length) scales[k] = toScore(mean(buckets[k]));
+    });
+    const vals = Object.values(scales);
+    const overall = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
+    return { n, scales, overall };
+  }
 
   // ----- Screens -----
   function renderRole() {
     state.role = null; state.index = 0; state.picks = {};
+    const n = state.responses.length;
     setStage(
-      el("h2", null, "Step 1: choose your role"),
-      el("p", { class: "hint" }, "Scenarios are drawn from the work of each role. Your choices, not free text, drive the scores."),
+      el("h2", null, "Choose your role"),
+      el("p", { class: "hint" }, "Scenarios are drawn from the work of each role. Your responses are combined with everyone else's into one school result."),
       el("div", { class: "role-grid" },
         ...Object.entries(ROLES).map(([key, r]) =>
-          el("button", { type: "button", onclick: () => { state.role = key; state.index = 0; renderScenario(); } },
+          el("button", { type: "button", onclick: () => { state.role = key; state.index = 0; state.picks = {}; renderScenario(); } },
             r.label,
             el("span", { class: "hint" }, scenariosFor(key).length + " scenarios")
           )
         )
       ),
-      el("p", { class: "hint", style: "margin-top:16px" }, "Student scenarios are not part of this prototype.")
+      el("div", { class: "notice", style: "margin-top:18px" },
+        `Responses in this session: ${n}. `,
+        "Individual results are not shown."),
+      el("div", { class: "buttons wrap", style: "margin-top:14px" },
+        el("button", { type: "button", class: "secondary", onclick: renderSchool }, "View school result"),
+        el("button", { type: "button", class: "secondary", onclick: loadDemoGroup }, "Load demo group (3 teachers, 2 leaders)"),
+        el("button", { type: "button", class: "secondary", onclick: clearResponses }, "Clear all responses")
+      )
     );
   }
 
@@ -271,7 +307,7 @@
     const nextAttrs = {
       type: "button",
       onclick: () => {
-        if (isLast) renderResults();
+        if (isLast) submitResponse();
         else { state.index++; renderScenario(); }
       }
     };
@@ -293,78 +329,79 @@
       el("div", { class: "options" }, ...options),
       el("div", { class: "buttons" },
         el("button", backAttrs, "Back"),
-        el("button", nextAttrs, isLast ? "See results" : "Next scenario")
+        el("button", nextAttrs, isLast ? "Submit my responses" : "Next scenario")
       )
     );
   }
 
-  function computeResults() {
-    const buckets = { setting: [], confidence: [], applied: [], fluency: [] };
-    const rows = [];
-    scenariosFor(state.role).forEach(s => {
-      const i = state.picks[s.id];
-      if (i == null) return;
-      const o = s.options[i];
-      buckets[o.scale].push(o.level);
-      rows.push({ scenario: s.title, choice: o.text, scale: o.scale, level: o.level });
-    });
-    const scales = {};
-    Object.keys(buckets).forEach(k => {
-      if (buckets[k].length) scales[k] = toScore(mean(buckets[k]));
-    });
-    const vals = Object.values(scales);
-    const overall = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
-    return { scales, overall, rows };
+  function submitResponse() {
+    // Store only the choices, with no name or identifier. The choices are never shown back individually.
+    state.responses.push({ role: state.role, picks: { ...state.picks } });
+    renderSubmitted();
   }
 
-  function renderResults() {
-    const { scales, overall, rows } = computeResults();
-
-    const scaleBlocks = Object.keys(SCALES).map(key => {
-      const info = SCALES[key];
-      if (scales[key] == null) {
-        return el("div", { class: "lens" },
-          el("div", { class: "lens-head" }, el("span", null, info.name)),
-          el("p", { class: "na" }, "Not assessed in this role.")
-        );
-      }
-      return el("div", { class: "lens" },
-        el("div", { class: "lens-head" },
-          el("span", null, info.name, el("span", { class: "desc" }, info.desc)),
-          el("span", null, scales[key] + " / 100")
-        ),
-        el("div", { class: "bar" }, el("span", { style: `width:${scales[key]}%` }))
-      );
-    });
-
-    const table = el("table", null,
-      el("thead", null, el("tr", null,
-        el("th", null, "Scenario"), el("th", null, "Your choice"), el("th", null, "Scale"), el("th", null, "Level"))),
-      el("tbody", null, ...rows.map(r =>
-        el("tr", null,
-          el("td", null, r.scenario),
-          el("td", null, r.choice),
-          el("td", null, SCALES[r.scale].name),
-          el("td", null, `${r.level} · ${LEVEL_LABELS[r.level - 1]}`)
-        )
-      ))
+  function renderSubmitted() {
+    setStage(
+      el("h2", null, "Thank you"),
+      el("p", null, "Your responses have been added to the school's combined result."),
+      el("div", { class: "notice" },
+        "No individual score is calculated or shown, and nothing is saved beyond this browser tab. ",
+        `Responses in this session: ${state.responses.length}.`),
+      el("div", { class: "buttons wrap", style: "margin-top:16px" },
+        el("button", { type: "button", class: "secondary", onclick: renderSchool }, "View school result"),
+        el("button", { type: "button", onclick: renderRole }, "Add another response")
+      )
     );
+  }
+
+  function renderSchool() {
+    const { n, scales, overall } = computeSchoolResult();
+    const enough = n >= MIN_RESPONSES;
+
+    const header = enough
+      ? el("div", { class: "overall" },
+          el("div", { class: "num" }, String(overall)),
+          el("div", { class: "hint" }, `School score, 1 to 100 · combined from ${n} responses`))
+      : el("div", { class: "notice" },
+          `Not shown. A school result needs at least ${MIN_RESPONSES} responses; there are ${n} so far.`);
+
+    const blocks = enough
+      ? Object.keys(SCALES).map(key => {
+          const info = SCALES[key];
+          if (scales[key] == null) {
+            return el("div", { class: "lens" },
+              el("div", { class: "lens-head" }, el("span", null, info.name)),
+              el("p", { class: "na" }, "No responses on this scale yet."));
+          }
+          return el("div", { class: "lens" },
+            el("div", { class: "lens-head" },
+              el("span", null, info.name, el("span", { class: "desc" }, info.desc)),
+              el("span", null, scales[key] + " / 100")),
+            el("div", { class: "bar" }, el("span", { style: `width:${scales[key]}%` })));
+        })
+      : [];
 
     setStage(
-      el("h2", null, "Your demonstration results"),
-      el("p", { class: "hint" }, "Illustrative only. These scores describe responses to hypothetical scenarios and do not assess you."),
-      el("div", { class: "overall" },
-        el("div", { class: "num" }, overall == null ? "–" : String(overall)),
-        el("div", { class: "hint" }, "Overall, 1 to 100 (average of assessed scales)")
-      ),
-      ...scaleBlocks,
-      el("h3", null, "How your choices were scored"),
-      table,
-      el("div", { class: "buttons", style: "margin-top:18px" },
-        el("button", { type: "button", class: "secondary", onclick: () => renderScenario() }, "Review scenarios"),
-        el("button", { type: "button", onclick: () => renderRole() }, "Start over")
+      el("h2", null, "School result (prototype)"),
+      el("p", { class: "hint" }, "Combined, anonymous, and illustrative. Role breakdowns are not shown because small groups could identify people."),
+      header,
+      ...blocks,
+      el("div", { class: "buttons wrap", style: "margin-top:18px" },
+        el("button", { type: "button", class: "secondary", onclick: renderRole }, "Back to start"),
+        el("button", { type: "button", class: "secondary", onclick: clearResponses }, "Clear all responses")
       )
     );
+  }
+
+  function loadDemoGroup() {
+    // Synthetic responses for demonstration only; they do not represent real people.
+    DEMO_GROUP.forEach(r => state.responses.push({ role: r.role, picks: { ...r.picks } }));
+    renderSchool();
+  }
+
+  function clearResponses() {
+    state.responses = [];
+    renderRole();
   }
 
   renderRole();
