@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI Innovation Index: School Score Prototype</title>
+<style>
+  :root {
+    --ink: #1d2433; --muted: #5b6475; --line: #dfe3ea; --bg: #f6f7f9;
+    --card: #ffffff; --accent: #2a5db0; --warn-bg: #fff4d6; --warn-ink: #6b4a00;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: var(--bg); line-height: 1.45; }
+  header { background: var(--card); border-bottom: 1px solid var(--line); padding: 20px 24px; }
+  header h1 { margin: 0 0 4px; font-size: 1.35rem; }
+  header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .banner { background: var(--warn-bg); color: var(--warn-ink); border-bottom: 1px solid #f0d98c;
+            padding: 12px 24px; font-size: 0.92rem; }
+  .banner strong { font-weight: 700; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px; display: grid; gap: 20px;
+         grid-template-columns: 1fr; }
+  @media (min-width: 900px) { main { grid-template-columns: 1.4fr 1fr; } }
+  section.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+  section.card h2 { margin: 0 0 6px; font-size: 1.05rem; }
+  section.card > p.hint { margin: 0 0 14px; color: var(--muted); font-size: 0.9rem; }
+  fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+  legend { font-weight: 650; font-size: 0.98rem; padding: 0; margin-bottom: 8px; }
+  .row { display: grid; grid-template-columns: 1fr 52px; gap: 10px; align-items: center;
+         margin: 8px 0; font-size: 0.9rem; }
+  .row label { color: var(--ink); }
+  .row output { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  .buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+  button { font: inherit; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--accent);
+           background: var(--accent); color: #fff; cursor: pointer; }
+  button.secondary { background: #fff; color: var(--accent); }
+  .score-box { text-align: center; padding: 14px 0 8px; }
+  .score-number { font-size: 3.4rem; font-weight: 750; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .score-caption { color: var(--muted); font-size: 0.9rem; }
+  .lens { margin: 14px 0; }
+  .lens-head { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 4px; }
+  .bar { height: 10px; background: #e8ecf3; border-radius: 6px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: var(--accent); transition: width .2s; }
+  .weight { color: var(--muted); font-size: 0.8rem; }
+  footer { max-width: 1100px; margin: 0 auto; padding: 0 24px 32px; color: var(--muted); font-size: 0.85rem; }
+  footer ul { padding-left: 18px; }
+</style>
+</head>
+<body>
+
+<div class="banner" role="note">
+  <strong>Prototype, not a working tool.</strong> This page is a concept demonstration for a single school unit.
+  It does not collect, store, or transmit any data you enter. Scores are illustrative and are not comparable
+  to any real school, district, or state measure.
+</div>
+
+<header>
+  <h1>AI Innovation Index: school score prototype</h1>
+  <p>Enter illustrative values for one school. The page calculates a 1–100 demonstration score from four lenses.</p>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="inputs-title">
+    <h2 id="inputs-title">Inputs</h2>
+    <p class="hint">Values are held only in this browser tab and are discarded when you close or reload it.
+      Use the demo school to see an example.</p>
+    <div class="buttons" style="margin-bottom:14px">
+      <button type="button" id="btn-demo">Load demo school</button>
+      <button type="button" id="btn-reset" class="secondary">Reset to zero-ish baseline</button>
+    </div>
+    <div id="form"></div>
+  </section>
+
+  <section class="card" aria-labelledby="result-title" aria-live="polite">
+    <h2 id="result-title">Demonstration score</h2>
+    <p class="hint">Equal lens weights are a placeholder. Weighting is a solutions-design decision.</p>
+    <div class="score-box">
+      <div class="score-number" id="score">–</div>
+      <div class="score-caption">out of 100 (prototype scale, 1 to 100)</div>
+    </div>
+    <div id="lenses"></div>
+    <p class="hint" style="margin-top:16px">Calculation: each lens is scaled to 0–1. The composite is the weighted sum of lenses,
+      mapped to 1–100 as 1 + 99 × composite.</p>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Important limitations</strong></p>
+  <ul>
+    <li>Prototype only. No real school, student, or staff data is used, collected, stored, or transmitted.</li>
+    <li>The lenses, items, and scale conversions are drafts drawn from the Index measures and rubrics. They are not validated.</li>
+    <li>Usage-based inputs measure implementation, not impact, and can be gamed. They are shown here only to illustrate the concept.</li>
+    <li>The 1–100 score is a placeholder for discussion. It must not be used for decisions about schools, educators, or students.</li>
+  </ul>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // ----- Placeholder weights (design decision pending) -----
+  const WEIGHTS = { conditions: 0.25, empowerment: 0.25, capability: 0.25, implementation: 0.25 };
+
+  // ----- Input definitions -----
+  // scale: [min, max, step]; "norm" maps a raw value to 0–1 for its scale.
+  const LENSES = [
+    {
+      key: "conditions", title: "Conditions (leadership)",
+      note: "Rubric levels 1–4, averaged. Stand-in for district, SEA, and network condition-setting items.",
+      items: [
+        { id: "cond_vision",     label: "Shared AI vision communicated to staff",      min: 1, max: 4, step: 1, norm: "level" },
+        { id: "cond_governance", label: "Cross-functional AI governance in place",     min: 1, max: 4, step: 1, norm: "level" },
+        { id: "cond_capacity",   label: "Dedicated AI leader with time to lead",       min: 1, max: 4, step: 1, norm: "level" },
+        { id: "cond_data",       label: "Data collected to inform AI decisions",       min: 1, max: 4, step: 1, norm: "level" }
+      ]
+    },
+    {
+      key: "empowerment", title: "Empowerment and sentiment",
+      note: "Pulse items on a 1–5 agreement scale, averaged across staff and family items.",
+      items: [
+        { id: "emp_leaders",   label: "Staff: leaders encourage responsible AI innovation", min: 1, max: 5, step: 1, norm: "likert" },
+        { id: "emp_discuss",   label: "Staff: my team openly discusses AI",                 min: 1, max: 5, step: 1, norm: "likert" },
+        { id: "emp_capacity",  label: "Staff: organization invests in my AI capacity",      min: 1, max: 5, step: 1, norm: "likert" },
+        { id: "emp_efficacy",  label: "Staff: AI tools help me perform my role",            min: 1, max: 5, step: 1, norm: "likert" },
+        { id: "fam_outlook",   label: "Family: AI skill will matter for my child",          min: 1, max: 5, step: 1, norm: "likert" },
+        { id: "fam_readiness", label: "Family: school is helping my child use AI well",     min: 1, max: 5, step: 1, norm: "likert" }
+      ]
+    },
+    {
+      key: "capability", title: "Capability",
+      note: "Student agency (1–5), applied literacy domains (1–4), and staff technical literacy tier (1–4).",
+      items: [
+        { id: "agency_1",  label: "Student: school has real conversations about AI",       min: 1, max: 5, step: 1, norm: "likert" },
+        { id: "agency_2",  label: "Student: learning to use AI to strengthen own thinking", min: 1, max: 5, step: 1, norm: "likert" },
+        { id: "agency_3",  label: "Student: learning to design and build with AI",         min: 1, max: 5, step: 1, norm: "likert" },
+        { id: "lit_d1",    label: "Applied literacy: interaction quality (rubric 1–4)",    min: 1, max: 4, step: 1, norm: "level" },
+        { id: "lit_d2",    label: "Applied literacy: application to writing (rubric 1–4)", min: 1, max: 4, step: 1, norm: "level" },
+        { id: "tech_tier", label: "Staff technical AI literacy, average tier (1–4)",       min: 1, max: 4, step: 0.1, norm: "level" }
+      ]
+    },
+    {
+      key: "implementation", title: "Implementation evidence",
+      note: "Percentages from aggregate, metadata-only usage. Implementation, not impact.",
+      items: [
+        { id: "impl_active",   label: "Share of staff active this term (%)",           min: 0, max: 100, step: 1, norm: "pct" },
+        { id: "impl_breadth",  label: "Share of subject areas with use (%)",           min: 0, max: 100, step: 1, norm: "pct" },
+        { id: "impl_depth",    label: "Share of sessions using multi-step work (%)",   min: 0, max: 100, step: 1, norm: "pct" },
+        { id: "impl_feedback", label: "Share of live feedback rated helpful (%)",      min: 0, max: 100, step: 1, norm: "pct" }
+      ]
+    }
+  ];
+
+  const DEMO = {
+    cond_vision: 2, cond_governance: 3, cond_capacity: 2, cond_data: 2,
+    emp_leaders: 4, emp_discuss: 3, emp_capacity: 4, emp_efficacy: 3, fam_outlook: 3, fam_readiness: 3,
+    agency_1: 4, agency_2: 3, agency_3: 3, lit_d1: 3, lit_d2: 2, tech_tier: 2.5,
+    impl_active: 60, impl_breadth: 45, impl_depth: 35, impl_feedback: 50
+  };
+
+  const ZERO = {};
+  LENSES.forEach(l => l.items.forEach(i => { ZERO[i.id] = i.norm === "pct" ? 0 : i.min; }));
+
+  // ----- Build form -----
+  const form = document.getElementById("form");
+  LENSES.forEach(lens => {
+    const fs = document.createElement("fieldset");
+    const lg = document.createElement("legend");
+    lg.textContent = lens.title;
+    fs.appendChild(lg);
+    const note = document.createElement("p");
+    note.className = "hint";
+    note.textContent = lens.note;
+    note.style.margin = "0 0 6px";
+    fs.appendChild(note);
+    lens.items.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "row";
+      const label = document.createElement("label");
+      label.htmlFor = item.id;
+      label.textContent = item.label;
+      const input = document.createElement("input");
+      input.type = "range";
+      input.id = item.id;
+      input.min = item.min; input.max = item.max; input.step = item.step;
+      const out = document.createElement("output");
+      out.htmlFor = item.id;
+      out.id = item.id + "_out";
+      input.addEventListener("input", update);
+      row.append(label, input, out);
+      fs.appendChild(row);
+    });
+    form.appendChild(fs);
+  });
+
+  // ----- Scoring -----
+  function get(id) { return parseFloat(document.getElementById(id).value); }
+
+  function normalize(value, item) {
+    if (item.norm === "pct") return value / 100;
+    if (item.norm === "likert") return (value - 1) / 4;   // 1–5 → 0–1
+    return (value - 1) / (item.max - 1);                  // 1–4 → 0–1
+  }
+
+  function mean(arr) { return arr.reduce((a, b) => a + b, 0) / arr.length; }
+
+  function lensScores() {
+    const out = {};
+    LENSES.forEach(lens => {
+      const vals = lens.items.map(i => normalize(get(i.id), i));
+      out[lens.key] = mean(vals);
+    });
+    // Capability: average of three sub-groups so that the 3 agency items do not dominate.
+    const agency = mean(["agency_1", "agency_2", "agency_3"].map(id => normalize(get(id), { norm: "likert" })));
+    const literacy = mean(["lit_d1", "lit_d2"].map(id => normalize(get(id), { norm: "level", min: 1, max: 4 })));
+    const tech = normalize(get("tech_tier"), { norm: "level", min: 1, max: 4 });
+    out.capability = mean([agency, literacy, tech]);
+    return out;
+  }
+
+  function update() {
+    LENSES.forEach(lens => lens.items.forEach(item => {
+      const v = get(item.id);
+      const suffix = item.norm === "pct" ? "%" : "";
+      document.getElementById(item.id + "_out").textContent = (Number.isInteger(v) ? v : v.toFixed(1)) + suffix;
+    }));
+    const lens = lensScores();
+    let composite = 0;
+    Object.keys(WEIGHTS).forEach(k => composite += WEIGHTS[k] * lens[k]);
+    const score = Math.min(100, Math.max(1, Math.round(1 + 99 * composite)));
+    document.getElementById("score").textContent = score;
+    renderLenses(lens);
+  }
+
+  function renderLenses(lens) {
+    const box = document.getElementById("lenses");
+    box.textContent = "";
+    LENSES.forEach(l => {
+      const wrap = document.createElement("div");
+      wrap.className = "lens";
+      const head = document.createElement("div");
+      head.className = "lens-head";
+      const name = document.createElement("span");
+      name.textContent = l.title;
+      const val = document.createElement("span");
+      val.textContent = Math.round(lens[l.key] * 100) + " / 100  ";
+      const w = document.createElement("span");
+      w.className = "weight";
+      w.textContent = "weight " + Math.round(WEIGHTS[l.key] * 100) + "%";
+      val.appendChild(w);
+      head.append(name, val);
+      const bar = document.createElement("div");
+      bar.className = "bar";
+      const fill = document.createElement("span");
+      fill.style.width = Math.round(lens[l.key] * 100) + "%";
+      bar.appendChild(fill);
+      wrap.append(head, bar);
+      box.appendChild(wrap);
+    });
+  }
+
+  function setValues(values) {
+    LENSES.forEach(l => l.items.forEach(i => {
+      document.getElementById(i.id).value = values[i.id];
+    }));
+    update();
+  }
+
+  document.getElementById("btn-demo").addEventListener("click", () => setValues(DEMO));
+  document.getElementById("btn-reset").addEventListener("click", () => setValues(ZERO));
+
+  setValues(DEMO);
+})();
+</script>
+</body>
+</html>
