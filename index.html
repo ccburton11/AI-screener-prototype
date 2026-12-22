@@ -122,8 +122,8 @@
   const SCENARIOS = [
     {
       id: "T1", role: "teacher", title: "Planning tomorrow's mixed-level lesson",
-      setting: "Your Year 7 class reads from early Year 4 to Year 9. You need a 45-minute text-based lesson for tomorrow and have one free period tonight.",
-      prompt: "How do you spend that free period?",
+      setting: "Your 7th-grade class reads from about 4th-grade level to 9th-grade level. You need a 45-minute text-based lesson for tomorrow and have one prep period tonight.",
+      prompt: "How do you spend that prep period?",
       options: [
         { id: "a", text: "Generate a full lesson, read it once, and adjust the timings to fit the period.", scale: "applied", level: 2 },
         { id: "b", text: "Ask for three texts at different reading levels, then choose one yourself and build the lesson around it from last term's unit.", scale: "applied", level: 3 },
@@ -170,7 +170,7 @@
       prompt: "What do you do?",
       options: [
         { id: "a", text: "Spend 20 minutes on it at home this week and mention it at Thursday's meeting if it helps.", scale: "setting", level: 2 },
-        { id: "b", text: "Ask your head of department whether the department can spend 15 minutes on Thursday trying the tool together.", scale: "setting", level: 3 },
+        { id: "b", text: "Ask your department chair whether the department can spend 15 minutes on Thursday trying the tool together.", scale: "setting", level: 3 },
         { id: "c", text: "Propose that two or three volunteers pilot the tool for a month and report back on what it changed in their planning.", scale: "setting", level: 4 },
         { id: "d", text: "Wait. If the tool is useful, training will probably be arranged later.", scale: "setting", level: 1 }
       ]
@@ -193,8 +193,8 @@
       options: [
         { id: "a", text: "Reply within the hour, thank her, and say the English teacher will call her tomorrow.", scale: "confidence", level: 3 },
         { id: "b", text: "Reply with a summary of the school's AI policy and the uses it allows.", scale: "confidence", level: 2 },
-        { id: "c", text: "Ask the English lead to review the son's recent work and talk with the parent before you reply.", scale: "confidence", level: 4 },
-        { id: "d", text: "Forward the email to the English lead and let them handle it.", scale: "confidence", level: 1 }
+        { id: "c", text: "Ask the English department chair to review the son's recent work and talk with the parent before you reply.", scale: "confidence", level: 4 },
+        { id: "d", text: "Forward the email to the English department chair and let them handle it.", scale: "confidence", level: 1 }
       ]
     },
     {
