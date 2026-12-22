@@ -52,6 +52,10 @@
   footer { max-width: 1100px; margin: 0 auto; padding: 0 24px 32px; color: var(--muted); font-size: 0.85rem; }
   footer ul { padding-left: 18px; }
   ol.plain, ul.plain { padding-left: 18px; margin: 6px 0; }
+  details.extras { margin-top: 8px; font-size: 0.9rem; }
+  details.extras summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+  details.extras .extras-body { padding: 8px 0 2px 2px; }
+  .extras-body .label { font-weight: 600; margin: 10px 0 4px; }
 </style>
 </head>
 <body>
@@ -112,6 +116,8 @@
     applied:    { name: "Applied skill",         desc: "How people use AI in the substance of their work, with judgment." },
     fluency:    { name: "Hands-on fluency",      desc: "How people build, connect, and check AI tools safely." }
   };
+
+  const LEVEL_LABELS = ["Starting", "Developing", "Established", "Leading"];
 
   const ROLES = {
     teacher: { label: "Classroom teacher" },
@@ -223,6 +229,42 @@
     { role: "leader",  picks: { L1: "b", L2: "c", L3: "b" } }
   ];
 
+  // Illustrative next steps by score band (under 40, 40 to 69, 70 and above). Placeholders for discussion.
+  const NEXT_STEPS = {
+    setting: {
+      low:  ["Name one decision owner and a date for the next decision about AI tools.",
+             "Ask staff what would make the tools worth trying, and act on one answer within a term."],
+      mid:  ["Pilot one tool with a volunteer group, with clear guardrails.",
+             "Report what the pilot found to all staff, including what did not work."],
+      high: ["Share how decisions were made with staff and families.",
+             "Review protected time and review timelines each term."]
+    },
+    confidence: {
+      low:  ["Hold a listening session with staff and families before the next rollout.",
+             "Publish a plain-language summary of which tools are used and why."],
+      mid:  ["Give teachers and families a shared example of AI use they can review together.",
+             "Invite questions in writing and answer them in one place."],
+      high: ["Ask trusted staff to lead peer conversations about AI use.",
+             "Invite skeptical colleagues onto testing teams."]
+    },
+    applied: {
+      low:  ["Offer a short, practical session on reviewing and revising AI drafts against your own standards.",
+             "Model one before-and-after example in each department."],
+      mid:  ["Ask teams to document one routine and the checks they apply to AI output.",
+             "Share the checklist across departments."],
+      high: ["Have teams test AI-assisted routines on their own work and record where judgment made the biggest difference.",
+             "Turn the strongest routines into shared examples."]
+    },
+    fluency: {
+      low:  ["Provide a one-page data-handling guide listing approved tools.",
+             "Name a contact people can ask before they use a new tool."],
+      mid:  ["Run a small build session in which staff make a sample tool with made-up data.",
+             "Have them check what the tool reads and what happens when it fails."],
+      high: ["Set up a sanctioned route for staff-built tools, with review before anything touches real student information.",
+             "Track which tools are in use and who maintains each one."]
+    }
+  };
+
   // ----- Helpers -----
   function el(tag, attrs, ...kids) {
     const node = document.createElement(tag);
@@ -272,7 +314,7 @@
     });
     const vals = Object.values(scales);
     const overall = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
-    return { n, scales, overall };
+    return { n, scales, overall, buckets };
   }
 
   // ----- Screens -----
@@ -366,8 +408,31 @@
     );
   }
 
+  // Collapsible section per scale: common levels and suggested next steps.
+  // Shows level counts across all responses, not individual choices, so small groups are not exposed.
+  function extrasFor(key, score, levels) {
+    const counts = [0, 0, 0, 0];
+    levels.forEach(l => counts[l - 1]++);
+    const total = levels.length;
+    const maxC = Math.max(...counts);
+    const tops = counts.map((c, i) => (c === maxC ? i : -1)).filter(i => i >= 0);
+    const band = score < 40 ? "low" : score < 70 ? "mid" : "high";
+    return el("details", { class: "extras" },
+      el("summary", null, "Common responses and next steps"),
+      el("div", { class: "extras-body" },
+        el("p", null, tops.length > 1
+          ? `Most common levels are tied: ${tops.map(i => LEVEL_LABELS[i]).join(" and ")} (${maxC} of ${total} choices each).`
+          : `Most common level: ${LEVEL_LABELS[tops[0]]} (${maxC} of ${total} choices).`),
+        el("p", { class: "hint" }, "Level counts: " + LEVEL_LABELS.map((l, i) => `${l} ${counts[i]}`).join(" · ")),
+        el("p", { class: "label" }, "Possible next steps"),
+        el("ul", { class: "plain" }, ...NEXT_STEPS[key][band].map(t => el("li", null, t))),
+        el("p", { class: "hint" }, "Illustrative suggestions for discussion, not validated recommendations.")
+      )
+    );
+  }
+
   function renderSchool() {
-    const { n, scales, overall } = computeSchoolResult();
+    const { n, scales, overall, buckets } = computeSchoolResult();
     const enough = n >= MIN_RESPONSES;
 
     const header = enough
@@ -389,7 +454,8 @@
             el("div", { class: "lens-head" },
               el("span", null, info.name, el("span", { class: "desc" }, info.desc)),
               el("span", null, scales[key] + " / 100")),
-            el("div", { class: "bar" }, el("span", { style: `width:${scales[key]}%` })));
+            el("div", { class: "bar" }, el("span", { style: `width:${scales[key]}%` })),
+            extrasFor(key, scales[key], buckets[key]));
         })
       : [];
 
